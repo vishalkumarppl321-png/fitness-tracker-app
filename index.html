@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Fitness Tracker</title>
+    <link rel="stylesheet" href="fitness-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-dumbbell"></i>
+                    <h1>FitTrack</h1>
+                </div>
+                <nav class="nav-tabs">
+                    <button class="nav-tab active" data-tab="dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        Dashboard
+                    </button>
+                    <button class="nav-tab" data-tab="activities">
+                        <i class="fas fa-plus-circle"></i>
+                        Log Activity
+                    </button>
+                    <button class="nav-tab" data-tab="progress">
+                        <i class="fas fa-trophy"></i>
+                        Progress
+                    </button>
+                    <button class="nav-tab" data-tab="goals">
+                        <i class="fas fa-target"></i>
+                        Goals
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <div class="dashboard-header">
+                    <h2>Today's Summary</h2>
+                    <div class="date-display">
+                        <i class="fas fa-calendar"></i>
+                        <span id="current-date"></span>
+                    </div>
+                </div>
+
+                <!-- Quick Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card steps">
+                        <div class="stat-icon">
+                            <i class="fas fa-walking"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Steps</h3>
+                            <div class="stat-value">
+                                <span id="daily-steps">0</span>
+                                <small>/ 10,000</small>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="steps-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card calories">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Calories Burned</h3>
+                            <div class="stat-value">
+                                <span id="daily-calories">0</span>
+                                <small>kcal</small>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="calories-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card workout">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Workout Time</h3>
+                            <div class="stat-value">
+                                <span id="daily-workout">0</span>
+                                <small>minutes</small>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="workout-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card water">
+                        <div class="stat-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Water Intake</h3>
+                            <div class="stat-value">
+                                <span id="daily-water">0</span>
+                                <small>/ 8 glasses</small>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="water-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="recent-activities">
+                    <h3>Recent Activities</h3>
+                    <div id="recent-activities-list" class="activities-list">
+                        <div class="empty-state">
+                            <i class="fas fa-plus-circle"></i>
+                            <p>No activities logged today. Start tracking your fitness!</p>
+                            <button class="btn btn-primary" onclick="switchTab('activities')">Log First Activity</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Chart Preview -->
+                <div class="chart-preview">
+                    <h3>This Week's Progress</h3>
+                    <div class="mini-chart" id="weekly-chart">
+                        <canvas id="weekly-canvas" width="300" height="150"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activities Tab -->
+            <section id="activities" class="tab-content">
+                <div class="activities-header">
+                    <h2>Log Your Activity</h2>
+                    <p>Track your daily fitness activities and progress</p>
+                </div>
+
+                <!-- Quick Add Buttons -->
+                <div class="quick-add-section">
+                    <h3>Quick Add</h3>
+                    <div class="quick-add-grid">
+                        <button class="quick-add-btn" onclick="quickAdd('steps')">
+                            <i class="fas fa-walking"></i>
+                            <span>Steps</span>
+                        </button>
+                        <button class="quick-add-btn" onclick="quickAdd('water')">
+                            <i class="fas fa-tint"></i>
+                            <span>Water</span>
+                        </button>
+                        <button class="quick-add-btn" onclick="quickAdd('calories')">
+                            <i class="fas fa-fire"></i>
+                            <span>Calories</span>
+                        </button>
+                        <button class="quick-add-btn" onclick="quickAdd('workout')">
+                            <i class="fas fa-dumbbell"></i>
+                            <span>Workout</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Manual Entry Form -->
+                <div class="activity-form">
+                    <h3>Add Detailed Activity</h3>
+                    <form id="activity-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="activity-type">Activity Type</label>
+                                <select id="activity-type" required>
+                                    <option value="">Select Activity</option>
+                                    <option value="running">Running</option>
+                                    <option value="walking">Walking</option>
+                                    <option value="cycling">Cycling</option>
+                                    <option value="swimming">Swimming</option>
+                                    <option value="gym">Gym Workout</option>
+                                    <option value="yoga">Yoga</option>
+                                    <option value="dancing">Dancing</option>
+                                    <option value="hiking">Hiking</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="activity-duration">Duration (minutes)</label>
+                                <input type="number" id="activity-duration" min="1" max="1440" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="activity-calories">Calories Burned</label>
+                                <input type="number" id="activity-calories" min="0" placeholder="Auto-calculated">
+                            </div>
+                            <div class="form-group">
+                                <label for="activity-intensity">Intensity</label>
+                                <select id="activity-intensity">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="activity-notes">Notes (optional)</label>
+                            <textarea id="activity-notes" placeholder="How did you feel? Any achievements?"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus"></i>
+                                Log Activity
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Today's Activities -->
+                <div class="todays-activities">
+                    <h3>Today's Activities</h3>
+                    <div id="todays-activities-list" class="activities-timeline">
+                        <!-- Activities will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Tab -->
+            <section id="progress" class="tab-content">
+                <div class="progress-header">
+                    <h2>Your Progress</h2>
+                    <div class="time-filter">
+                        <button class="time-btn active" data-period="week">Week</button>
+                        <button class="time-btn" data-period="month">Month</button>
+                        <button class="time-btn" data-period="year">Year</button>
+                    </div>
+                </div>
+
+                <!-- Progress Charts -->
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Steps Trend</h3>
+                        <canvas id="steps-chart" width="400" height="200"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Calories Burned</h3>
+                        <canvas id="calories-chart" width="400" height="200"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Workout Duration</h3>
+                        <canvas id="workout-chart" width="400" height="200"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Activity Distribution</h3>
+                        <canvas id="activity-pie-chart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- Statistics Summary -->
+                <div class="stats-summary">
+                    <h3>Summary Statistics</h3>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <i class="fas fa-medal"></i>
+                            <div>
+                                <h4>Total Steps</h4>
+                                <span id="total-steps">0</span>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-fire"></i>
+                            <div>
+                                <h4>Total Calories</h4>
+                                <span id="total-calories">0</span>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Total Workout Time</h4>
+                                <span id="total-workout-time">0 min</span>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-calendar-check"></i>
+                            <div>
+                                <h4>Active Days</h4>
+                                <span id="active-days">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Goals Tab -->
+            <section id="goals" class="tab-content">
+                <div class="goals-header">
+                    <h2>Fitness Goals</h2>
+                    <p>Set and track your fitness objectives</p>
+                </div>
+
+                <!-- Current Goals -->
+                <div class="current-goals">
+                    <h3>Current Goals</h3>
+                    <div class="goals-grid" id="goals-grid">
+                        <!-- Goals will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Add New Goal -->
+                <div class="add-goal-section">
+                    <h3>Set New Goal</h3>
+                    <form id="goal-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="goal-type">Goal Type</label>
+                                <select id="goal-type" required>
+                                    <option value="">Select Goal Type</option>
+                                    <option value="steps">Daily Steps</option>
+                                    <option value="calories">Daily Calories</option>
+                                    <option value="workout">Daily Workout Time</option>
+                                    <option value="water">Daily Water Intake</option>
+                                    <option value="weight">Weight Loss/Gain</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="goal-target">Target Value</label>
+                                <input type="number" id="goal-target" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="goal-deadline">Target Date</label>
+                                <input type="date" id="goal-deadline" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="goal-priority">Priority</label>
+                                <select id="goal-priority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goal-description">Description</label>
+                            <textarea id="goal-description" placeholder="Why is this goal important to you?"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-target"></i>
+                            Create Goal
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Achievements -->
+                <div class="achievements-section">
+                    <h3>Achievements</h3>
+                    <div id="achievements-list" class="achievements-grid">
+                        <!-- Achievements will be populated here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Quick Add Modal -->
+        <div id="quick-add-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="quick-add-title">Add Steps</h3>
+                    <button class="close-btn" onclick="closeQuickAddModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="quick-add-form">
+                        <div class="input-group">
+                            <input type="number" id="quick-add-value" placeholder="Enter value" min="1">
+                            <span id="quick-add-unit">steps</span>
+                        </div>
+                        <div class="quick-suggestions" id="quick-suggestions">
+                            <!-- Suggestions will be populated based on type -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeQuickAddModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="submitQuickAdd()">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container">
+            <!-- Toast notifications will appear here -->
+        </div>
+    </div>
+
+    <script src="fitness-script.js"></script>
+</body>
+</html>
